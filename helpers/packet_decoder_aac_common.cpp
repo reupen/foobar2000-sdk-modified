@@ -269,7 +269,7 @@ const char * packet_decoder_aac_common::audioSpecificConfig_t::objectTypeStr() c
 }
 
 pfc::array_t<uint8_t> packet_decoder_aac_common::buildASC(audioSpecificConfig_t const& arg) {
-    pfc::array_t<uint8_t> ret; ret.resize(5); memset(ret.get_ptr(), 0, ret.get_size());
+    pfc::array_t<uint8_t> ret; ret.resize(6); memset(ret.get_ptr(), 0, ret.get_size());
     unsigned pos = 0;
     auto write = [&](unsigned v, unsigned bits) {
         bitreader_helper::write_int(ret.get_ptr(), pos, bits, v);
@@ -292,6 +292,7 @@ pfc::array_t<uint8_t> packet_decoder_aac_common::buildASC(audioSpecificConfig_t 
             }
         }
         if (!stdRate) {
+            write(15, 4);
             write(arg.m_sampleRate, 24);
         }
 

@@ -20,6 +20,7 @@ public:
 		base_t::decode_initialize( p_subsong, p_flags, p_abort );
 		m_active = ( p_flags & input_flag_allow_inaccurate_seeking ) == 0;
 		m_position = 0;
+		m_decodeFrom = 0;
 	}
 
 	bool decode_run(audio_chunk & p_chunk,abort_callback & p_abort) {

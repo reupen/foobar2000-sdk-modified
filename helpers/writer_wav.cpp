@@ -346,7 +346,7 @@ public:
 			out += delta; ret += delta; bytes -= delta; 
 		}
 		if (bytes > 0) {
-			m_data->seek( m_position, aborter );
+			m_data->seek( m_position - m_header.size(), aborter);
 			size_t didRead = m_data->read( out, bytes, aborter );
 			m_position += didRead;
 			ret += didRead;

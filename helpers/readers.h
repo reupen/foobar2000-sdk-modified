@@ -142,7 +142,7 @@ public:
 	}
 
 	void seek(t_filesize position, abort_callback & p_abort) override {
-		if (position > end) throw exception_io_seek_out_of_range();
+		if (position > end - begin) throw exception_io_seek_out_of_range();
 		r->seek(position + begin, p_abort);
 	}
 	bool can_seek() override { return r->can_seek(); }

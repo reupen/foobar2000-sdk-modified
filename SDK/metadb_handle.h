@@ -239,6 +239,7 @@ namespace metadb_handle_list_helper {
 		sortFormatter_t formatter; 
 		//! Relevant if .obj member is null. Set to indicate that metadb info is required (lighter codepath is used if not).
 		bool needMetadbInfo = false; // relevant if obj is null
+		bool numeric = false; // explicitly sort as decimal numbers, formatter output must cleanly convert to uint64_t
 	};
 
 	//! Late-2023 addition (new fb2k not required) \n

@@ -445,5 +445,8 @@
     <ClInclude Include="titleformat_hook_map.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ui_element_fullscreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

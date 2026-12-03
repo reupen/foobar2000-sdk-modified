@@ -555,6 +555,8 @@ constexpr GUID ui_element_notify_visibility_changed = { 0x313c22b9, 0x287a, 0x48
 //! Sent to retrieve areas occupied by elements to show overlay labels. Param1 is ignored, param2 is a pointer to ui_element_notify_get_element_labels_callback, param2size is ignored.
 constexpr GUID ui_element_notify_get_element_labels = { 0x4850a2cb, 0x6cfc, 0x4d74, { 0x9a, 0x6d, 0xc, 0x7b, 0x29, 0x16, 0x5e, 0x69 } };
 
+//! User finished previewing imported theme and approved changes.
+constexpr GUID ui_element_notify_commit_preview = { 0x4d013cfd, 0xfc79, 0x460b, { 0xbc, 0x8e, 0xef, 0xa6, 0x1d, 0xe5, 0x67, 0x96 } };
 
 //! Set to ui_element_instance_callback_v3 to set our element's label. Param1 is ignored, param2 is a pointer to a UTF-8 string containing the new label. Return value is 1 if the label is user-visible, 0 if the host does not support displaying overridden labels.
 constexpr GUID ui_element_host_notify_set_elem_label = { 0x24598cb7, 0x9c5c, 0x488e, { 0xba, 0xff, 0xd, 0x2f, 0x11, 0x93, 0xe4, 0xf2 } };
@@ -665,3 +667,9 @@ public:
 	ui_config_callback_impl(const ui_config_callback_impl&) = delete;
 	void operator=(const ui_config_callback_impl&) = delete;
 };
+
+namespace fb2k {
+	// Simplified utility functions
+	bool isThemeDark();
+	bool isThemeRetro();
+}

@@ -24,7 +24,8 @@ namespace fb2k {
             flag_alignLeft = 0, flag_alignRight = 1 << 0, flag_alignCenter = 1 << 1, // alignment
             flag_numeric = 1 << 2, // prefer fixed width font, not all renderers support this
             flag_positionDependant = 1 << 3, // value changes with position in playlist, mainly used by list index etc
-            flag_glyphs = 1 << 4; // internal/reserved
+            flag_glyphs = 1 << 4, // internal/reserved
+            flag_sort_uint64 = 1 << 5;
 		static constexpr unsigned flag_alignMask = (flag_alignLeft|flag_alignRight|flag_alignCenter);
 	};
 }

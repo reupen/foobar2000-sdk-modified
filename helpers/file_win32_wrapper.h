@@ -1,6 +1,6 @@
 #pragma once
 
-#include <libPPUI/win32_op.h>
+#include <pfc/win32_op.h>
 #include <pfc/string-conv-lite.h>
 
 #ifdef _WIN32
@@ -84,7 +84,7 @@ public:
 	}
 	static service_ptr_t<file> g_create_from_handle(HANDLE handle) {
 		pfc::wstringLite blank;
-		g_create_from_handle(handle, std::move(blank));
+		return g_create_from_handle(handle, std::move(blank));
 	}
 
 

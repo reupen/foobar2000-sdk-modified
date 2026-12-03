@@ -622,6 +622,7 @@
     <ClInclude Include="track_property_callback_impl.h" />
     <ClInclude Include="TypeFind.h" />
     <ClInclude Include="ui_edit_context_common.h" />
+    <ClInclude Include="ui_element_fullscreen.h" />
     <ClInclude Include="ui_element_helpers.h" />
     <ClInclude Include="VisUtils.h" />
     <ClInclude Include="VolumeMap.h" />
