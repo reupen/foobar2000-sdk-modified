@@ -249,7 +249,7 @@ void fb2k::configBoolCache::set(bool v) {
 
 void fb2k::configIntCache::set(int64_t v) {
 	m_value = v;
-	fb2k::configStore::get()->setConfigBool(m_var, v);
+	fb2k::configStore::get()->setConfigInt(m_var, v);
 }
 
 

@@ -271,7 +271,7 @@ void audio_chunk::set_data_floatingpoint_ex(const void * ptr,t_size size,unsigne
 {
 	PFC_ASSERT(is_supported_floatingpoint(bps));
 	PFC_ASSERT( check_exclusive(flags,FLAG_LITTLE_ENDIAN|FLAG_BIG_ENDIAN) );
-	PFC_ASSERT( ! (flags & (FLAG_SIGNED|FLAG_UNSIGNED) ) );
+	PFC_ASSERT( (flags & FLAG_UNSIGNED) == 0 );
 
 	const bool use_swap = pfc::byte_order_is_big_endian ? !!(flags & FLAG_LITTLE_ENDIAN) : !!(flags & FLAG_BIG_ENDIAN);
 

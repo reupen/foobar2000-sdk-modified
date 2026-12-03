@@ -926,7 +926,7 @@ static void sysCopyBetweenFD(int fdFrom, int fdTo, off_t bytes, abort_callback& 
 	while(remaining>0) {
 		a.check();
 		off_t pass = remaining;
-		if ( pass < atOnce ) pass = atOnce;
+		if ( pass > atOnce ) pass = atOnce;
 		nix_pre_io_op();
 		auto status = sendfile(fdTo, fdFrom, NULL, (size_t) pass);
 		if ( status < 0 ) nix_io_op_fail();
@@ -1878,7 +1878,7 @@ bool filesystem::get_parent_helper( const char * path, char separator, pfc::stri
 	path = afterProtocol(path);
 
 	auto sep_ptr = strrchr( path, separator );
-	if ( sep_ptr == path ) return false;
+	if ( sep_ptr == path || sep_ptr == nullptr ) return false;
 	if ( sep_ptr >= path + 1 && sep_ptr[-1] == separator ) return false;
 	
 	out.set_string(proto, path - proto);
@@ -2302,7 +2302,7 @@ bool t_filestats2::test_s2flags( uint32_t s2flags ) const {
     // PROBLEM: can't really handle cases where file has no size/timestamp here
     if (( s2flags & stats2_size ) && ! haveSize() ) return false;
     if (( s2flags & stats2_timestamp ) && ! haveTimestamp() ) return false;
-    if (( s2flags & stats2_timestamp ) && ! haveTimestampCreate() ) return false;    
+    if (( s2flags & stats2_timestampCreate ) && ! haveTimestampCreate() ) return false;    
     if (( s2flags & stats2_fileOrFolder ) && ! attrib_valid( attr_folder ) ) return false;
     if (( s2flags & stats2_readOnly ) && ! attrib_valid( attr_readonly ) ) return false;
     if (( s2flags & stats2_hidden ) && ! attrib_valid( attr_hidden ) ) return false;

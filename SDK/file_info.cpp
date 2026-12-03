@@ -535,12 +535,13 @@ void file_info::info_set_bitspersample(uint32_t val, bool isFloat) {
 }
 
 bool file_info::is_encoding_float() const {
-	auto bs = info_get_int("bitspersample");
-	auto extra = info_get("bitspersample_extra");
-	if (bs == 32 || bs == 64) {
-		if (extra == nullptr || strcmp(extra, "floating-point") == 0) return true;
+	const auto extra = info_get("bitspersample_extra");
+	if (extra) {
+		return strcmp(extra, "floating-point") == 0;
+	} else {
+		const auto bs = info_get_int("bitspersample");
+		return bs == 32 || bs == 64;
 	}
-	return false;
 }
 
 bool file_info::is_encoding_overkill() const {
@@ -851,6 +852,7 @@ void file_info::from_stream( stream_reader * stream, abort_callback & abort ) {
 	{
 		replaygain_info rg;
 		in >> rg.m_track_gain >> rg.m_album_gain >> rg.m_track_peak >> rg.m_album_peak;
+		this->set_replaygain(rg);
 	}
 
 	{
@@ -930,7 +932,7 @@ void file_info::from_mem( const void * memPtr, size_t memSize ) {
 				const char * metaValue = _readString( walk, remaining );
 				if (*metaValue == 0) break;
 				if (metaIndex == SIZE_MAX) metaIndex = this->meta_add( metaName, metaValue );
-				else this->meta_add_value( metaIndex, metaName );
+				else this->meta_add_value( metaIndex, metaValue );
 			}
 		}
 	}

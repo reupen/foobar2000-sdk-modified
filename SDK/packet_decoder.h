@@ -100,6 +100,17 @@ public:
 	// Param1 signals sample rate used by input - should always match decoder's sample rate - return zero if it does not match.
 	static const GUID property_query_delay_samples;
     
+    // property_fixed_samples_per_frame :
+    // Return non-zero if this all frames in a stream are of the same length (last may be shorter).
+    // Returns zero if this can't be determined in advance.
+    // In some cases this can be used to optimize seeking.
+    static const GUID property_fixed_samples_per_frame;
+    
+    // property_skip_seconds :
+    // Signals decoder that following interval of output will be ignored. Can be used for seeking optimization.
+    // p_param2 points to double indicating time, in seconds, that will be skipped.
+    static const GUID property_skip_time;
+    
 	size_t initPadding();
 	void setEventLogger(event_logger::ptr logger);
 	void setCheckingIntegrity(bool checkingIntegrity);

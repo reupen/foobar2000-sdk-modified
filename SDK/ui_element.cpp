@@ -278,3 +278,14 @@ ui_config_callback_impl::~ui_config_callback_impl() {
 	auto api = ui_config_manager::tryGet();
 	if (api.is_valid()) api->remove_callback(this);
 }
+
+
+bool fb2k::isThemeDark() {
+	auto api = ui_config_manager::tryGet();
+	return api && api->is_dark_mode();
+}
+bool fb2k::isThemeRetro() {
+	auto api = ui_config_manager::tryGet();
+	uint32_t val = 0;
+	return api && api->query_color(ui_color_retromode, val) && val != 0;
+}
